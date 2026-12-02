@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Головний файл конфігурації Maven -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
+    <!-- Версія моделі Maven -->
     <modelVersion>4.0.0</modelVersion>
 
+    <!-- Батьківська конфігурація Spring Boot -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
@@ -12,39 +16,57 @@
         <relativePath/>
     </parent>
 
+    <!-- Основна інформація про проєкт -->
     <groupId>com.example</groupId>
     <artifactId>DevOpsLab1</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>DevOpsLab1</name>
     <description>DevOps Lab Task Manager</description>
 
+    <!-- Версія Java -->
     <properties>
         <java.version>21</java.version>
     </properties>
 
+    <!-- Залежності проєкту -->
     <dependencies>
 
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-registry-prometheus</artifactId>
+        </dependency>
+
+        <!-- Робота з базою даних через JPA -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
 
+        <!-- Перевірка введених даних -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
 
+        <!-- Створення REST API та вебзастосунку -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
 
+        <!-- Драйвер для PostgreSQL -->
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
             <scope>runtime</scope>
         </dependency>
 
+        <!-- Автоматичне перезавантаження під час розробки -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-devtools</artifactId>
@@ -52,12 +74,14 @@
             <optional>true</optional>
         </dependency>
 
+        <!-- Бібліотеки для тестування -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
 
+        <!-- Тестова база даних у пам'яті -->
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
@@ -66,22 +90,33 @@
 
     </dependencies>
 
+    <!-- Налаштування збірки проєкту -->
     <build>
         <plugins>
 
+            <!-- Плагін для збірки та запуску Spring Boot -->
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
 
+            <!-- Плагін статичного аналізу коду -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>
                 <version>3.3.1</version>
+
                 <configuration>
+                    <!-- Файл із правилами Checkstyle -->
                     <configLocation>config/checkstyle/checkstyle.xml</configLocation>
+
+                    <!-- Виводити результат у консоль -->
                     <consoleOutput>true</consoleOutput>
+
+                    <!-- Зупинити збірку при помилці -->
                     <failsOnError>true</failsOnError>
+
+                    <!-- Зупинити збірку при порушенні правил -->
                     <failOnViolation>true</failOnViolation>
                 </configuration>
             </plugin>
